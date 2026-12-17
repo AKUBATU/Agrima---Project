@@ -4,7 +4,7 @@ Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan
 
 Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
 
-Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, dan Privacy Statement tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
+Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, Privacy Statement, dan Contact tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
 
 Pilih kartu Subject Areas di Home atau buka menu Filter untuk mencari artikel berdasarkan judul, penulis, atau kata kunci. Hasil dapat disaring menurut kategori dan tahun serta diurutkan berdasarkan tanggal atau judul. Pilih Browse archives di Home atau Archives di menu utama untuk melihat edisi jurnal. Klik kartu edisi untuk membuka artikel edisi tersebut di Filter. Pilih Remove issue untuk melepas batasan edisi atau Reset filters untuk menampilkan semua artikel. Enam artikel dan PDF di `frontend/public/samples/` adalah contoh fiktif. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
 
@@ -19,6 +19,8 @@ Buka Submissions melalui Submit a manuscript di Home atau melalui Start writing 
 Di sidebar, pilih Editorial Team → Editorial Board untuk melihat Editorial Masthead. Nama dan afiliasi tim editorial adalah contoh fiktif.
 
 Pada formulir Register atau Submissions, pilih Privacy Statement di bagian Privacy Options. Tautan membuka tab baru tanpa mengubah persetujuan atau isian formulir. Pernyataan ini hanya menjelaskan perilaku versi demo.
+
+Untuk membuka Contact, pilih Editorial Team → Contact Us di sidebar. Alamat, email, nomor telepon, dan peta hanya contoh. Isi semua kolom lalu klik Send untuk mencoba validasi tanpa mengirim pesan.
 
 ## Menjalankan proyek di komputer lokal
 
