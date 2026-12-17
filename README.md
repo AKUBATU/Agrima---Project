@@ -4,7 +4,7 @@ Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan
 
 Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
 
-Halaman Home sudah tersedia sebagai prototipe low fidelity. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
+Halaman Home dan Filter tersedia sebagai prototipe low fidelity. Pilih kartu Subject Areas di Home atau buka menu Filter untuk mencari artikel berdasarkan judul, penulis, atau kata kunci. Hasil dapat disaring menurut kategori dan tahun serta diurutkan berdasarkan tanggal atau judul. Enam artikel dan PDF di `frontend/public/samples/` adalah contoh fiktif. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
 
 ## Menjalankan proyek di komputer lokal
 
