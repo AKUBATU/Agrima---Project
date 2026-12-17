@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import PublicationEthics from './PublicationEthics'
 import PeerReviewProcess from './PeerReviewProcess'
 import FocusAndScope from './FocusAndScope'
 import ReviewerBoard from './ReviewerBoard'
@@ -24,6 +25,7 @@ const sidebarRoutes = {
   'Reviewer Board': 'reviewer-board',
   'Focus and Scope': 'focus-and-scope',
   'Peer Review Process': 'peer-review-process',
+  'Publication Ethics': 'publication-ethics',
   'Contact Us': 'contact',
 }
 
@@ -157,7 +159,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -196,6 +198,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'publication-ethics' ? <PublicationEthics />
           : route === 'peer-review-process' ? <PeerReviewProcess />
           : route === 'focus-and-scope' ? <FocusAndScope />
           : route === 'reviewer-board' ? <ReviewerBoard />
