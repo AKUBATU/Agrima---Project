@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import JournalIndexing from './JournalIndexing'
 import OpenAccessStatement from './OpenAccessStatement'
 import PlagiarismPolicy from './PlagiarismPolicy'
 import ArticleProcessingCharges from './ArticleProcessingCharges'
@@ -36,6 +37,7 @@ const sidebarRoutes = {
   APC: 'apc',
   'Plagiarism Policy': 'plagiarism-policy',
   'Open Access Statement': 'open-access-statement',
+  'Journal Indexing': 'journal-indexing',
   'Contact Us': 'contact',
 }
 
@@ -169,7 +171,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement', apc: 'Article Processing Charges (APC)', 'plagiarism-policy': 'Plagiarism Policy', 'open-access-statement': 'Open Access Statement' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement', apc: 'Article Processing Charges (APC)', 'plagiarism-policy': 'Plagiarism Policy', 'open-access-statement': 'Open Access Statement', 'journal-indexing': 'Journal Indexing' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -208,6 +210,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'journal-indexing' ? <JournalIndexing />
           : route === 'open-access-statement' ? <OpenAccessStatement />
           : route === 'plagiarism-policy' ? <PlagiarismPolicy />
           : route === 'apc' ? <ArticleProcessingCharges />
