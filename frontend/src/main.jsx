@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import ArticleProcessingCharges from './ArticleProcessingCharges'
 import CopyrightStatement from './CopyrightStatement'
 import CopyrightNotice from './CopyrightNotice'
 import PublicationEthics from './PublicationEthics'
@@ -30,6 +31,7 @@ const sidebarRoutes = {
   'Publication Ethics': 'publication-ethics',
   'Copyright Notice': 'copyright-notice',
   'Copyright Statement': 'copyright-statement',
+  APC: 'apc',
   'Contact Us': 'contact',
 }
 
@@ -163,7 +165,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement', apc: 'Article Processing Charges (APC)' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -202,6 +204,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'apc' ? <ArticleProcessingCharges />
           : route === 'copyright-statement' ? <CopyrightStatement />
           : route === 'copyright-notice' ? <CopyrightNotice />
           : route === 'publication-ethics' ? <PublicationEthics />
