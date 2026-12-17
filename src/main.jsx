@@ -1,0 +1,130 @@
+﻿import React, { useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './styles.css'
+
+const topics = [
+  ['Focus and Scope', 'What the journal publishes and who it is written for.'],
+  ['Peer Review Process', 'How submitted manuscripts are assessed before publication.'],
+  ['Open Access Statement', 'How articles can be read, shared and cited.'],
+]
+const groups = [
+  ['Author Information', 'Author Guidelines', 'Online Submission', 'Manuscript Template'],
+  ['Editorial Team', 'Editorial Board', 'Reviewer Board', 'Contact Us'],
+  ['Journal Policy', 'Focus and Scope', 'Peer Review Process', 'Publication Ethics', 'Copyright Notice', 'Copyright Statement', 'APC', 'Plagiarism Policy', 'Open Access Statement', 'Journal Indexing', 'Publication Frequency'],
+]
+
+function Header({ open }) {
+  const [expanded, setExpanded] = useState(false)
+  return <header className="bg-white border-b border-[#ccc]">
+    <div className="wrap flex min-h-20 items-center justify-between flex-wrap py-3">
+      <a className="logo" href="#home">Agrima</a>
+      <button className="lg:hidden" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Close' : 'Menu'}</button>
+      <nav onClick={() => setExpanded(false)} className={expanded ? 'navigation' : 'navigation hidden lg:flex'}>
+        <a href="#home">Home</a>
+        <button onClick={() => open('Filter')}>Filter</button>
+        <button onClick={() => open('Archives')}>Archives</button>
+        <a href="#about">About</a>
+        {['Search', 'Register', 'Login'].map(label => <button key={label} onClick={() => open(label)}>{label}</button>)}
+      </nav>
+    </div>
+  </header>
+}
+
+function Sidebar({ open }) {
+  return <aside className="grid gap-6 content-start leading-6">
+    {groups.map(([title, ...links], index) =>
+      <section key={title} className={'grid gap-2 p-4 ' + (index === 0 ? 'dark rounded-[10px]' : 'panel')}>
+        <h2 className="caption">{title}</h2>
+        {index === 0 && <a className="action bg-white text-[#222] h-14" href="#submit">Start writing your paper now!</a>}
+        {links.map(link => <button className="text-left hover:underline" key={link} onClick={() => open(link)}>{link}</button>)}
+      </section>)}
+    <section className="panel p-4 grid gap-2">
+      <h2 className="caption">Visitor counter</h2>
+      <p className="display text-[40px] leading-none">[1,234,567]</p>
+      <p className="muted">Total visits</p>
+    </section>
+  </aside>
+}
+
+function Home() {
+  const modal = useRef(null)
+  const [selection, setSelection] = useState('')
+  function open(label) {
+    setSelection(label)
+    modal.current.showModal()
+  }
+  return <div id="home">
+    <Header open={open} />
+    <div className="wrap">
+      <div className="py-4 leading-6"><a href="#home">Home</a> / Home</div>
+      <div className="layout grid gap-8 pt-6 pb-12">
+        <main className="grid gap-8 min-w-0">
+          <div className="caption leading-10 text-[13px]">Home</div>
+          <section className="grid gap-4 pb-10">
+            <h1 className="display text-7xl sm:text-8xl leading-none">Agrima</h1>
+            <p className="display muted text-2xl leading-8">[Full Journal Name]</p>
+            <p className="muted text-xl leading-6">Open-access peer-reviewed journal</p>
+            <div className="flex flex-wrap gap-3">
+              <a href="#submit" className="action dark h-14 w-[166px]">Submit a manuscript</a>
+              <button onClick={() => open('Archives')} className="action border border-[#ddd] bg-white h-14 w-[163px]">Browse archives</button>
+            </div>
+          </section>
+          <section>
+            <h2 className="heading mb-8">Subject areas</h2>
+            <div className="subjects grid gap-4">
+              {[1,2,3,4,5].map(num => <article className="panel p-5 grid gap-2 leading-[17px]" key={num}>
+                <span className="soft font-medium">0{num}</span>
+                <h3 className="display text-xl leading-[25px]">[Subject Area {num}]</h3>
+                <p className="muted">Short scope description</p>
+              </article>)}
+            </div>
+          </section>
+          <section className="section" id="about">
+            <h2 className="heading">About the journal</h2>
+            <div className="grid gap-4 md:grid-cols-3">
+              {topics.map(([title, description]) => <article key={title} className="panel p-6 flex flex-col items-start gap-2">
+                <h3 className="display text-[22px] leading-none">{title}</h3>
+                <p className="muted leading-[21px]">{description}</p>
+                <button className="more" onClick={() => open(title)}>Read more →</button>
+              </article>)}
+            </div>
+          </section>
+          <section className="section">
+            <div className="flex items-end justify-between gap-3 flex-wrap">
+              <h2 className="heading">Announcements</h2>
+              <button className="more" onClick={() => open('All announcements')}>All announcements →</button>
+            </div>
+            <div className="grid gap-3">
+              {[1,2].map(id => <article className="panel px-6 py-5 flex items-center justify-between gap-3" key={id}>
+                <div><h3 className="display text-[22px] leading-7 mb-1.5">[Announcement title]</h3>
+                <p className="muted leading-[17px]">[Short announcement summary]</p></div>
+                <span className="muted">[Date]</span>
+              </article>)}
+            </div>
+          </section>
+          <section id="submit" className="dark rounded-xl p-8 flex flex-wrap items-center justify-between gap-6">
+            <div><h2 className="display text-[28px] leading-8 mb-1.5">Want to submit a manuscript?</h2>
+              <p className="text-base leading-[19px]">Register or log in to submit and track your work.</p></div>
+            <div className="flex gap-3 items-center">
+              <button className="action bg-white text-[#222] rounded-lg px-6 py-4" onClick={() => open('Register')}>Register</button>
+              <button className="action rounded-lg border px-6 py-4" onClick={() => open('Login')}>Login</button>
+            </div>
+          </section>
+        </main>
+        <Sidebar open={open} />
+      </div>
+    </div>
+    <footer className="bg-white border-t border-[#ccc]">
+      <div className="wrap flex flex-wrap items-center justify-between gap-4 py-6">
+        <p>Published by [Publisher Name]</p><span className="logo">OJS / PKP logo</span>
+      </div>
+    </footer>
+    <dialog ref={modal} aria-labelledby="dialog-title" className="m-auto p-7 rounded-xl max-w-[90vw] backdrop:bg-black/40">
+      <h2 className="heading" id="dialog-title">{selection}</h2>
+      <p className="my-5">Only the Home page is available in this preview.</p>
+      <button className="action dark px-6 py-3" onClick={() => modal.current.close()}>Close</button>
+    </dialog>
+  </div>
+}
+
+createRoot(document.getElementById('root')).render(<Home />)

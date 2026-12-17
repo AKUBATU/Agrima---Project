@@ -1,2 +1,42 @@
-# Agrima---Project
-Project publikasi jurnal
+# Agrima
+
+Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan berfokus pada **Guest Page**, yaitu halaman yang dapat diakses pengunjung tanpa masuk ke akun. Acuan tampilannya adalah bagian *Low Fidelity – Guest Page* pada [desain Agrima di Figma](https://www.figma.com/design/K2JiML3F537LiplOoqUmhM/Agrima?node-id=0-1).
+
+Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
+
+Halaman Home sudah tersedia sebagai prototipe low fidelity. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
+
+## Menjalankan proyek di komputer lokal
+
+Siapkan Git, Node.js 22.18.0 atau versi 22.x yang lebih baru, dan npm. Pastikan terminal dapat mengakses registry npm saat mengunduh dependensi.
+
+### 1. Unduh proyek
+
+Jika proyek sudah tersedia di komputer, buka terminal di folder yang berisi `package.json` dan lanjutkan ke langkah 2.
+
+```sh
+git clone https://github.com/AKUBATU/Agrima---Project.git
+cd Agrima---Project
+```
+
+### 2. Instal dependensi dan jalankan aplikasi
+
+```sh
+npm install
+npm run dev
+```
+
+Buka alamat `Local` yang ditampilkan Vite di terminal, biasanya <http://localhost:5173>. Biarkan terminal tetap berjalan selama pengembangan. Tekan `Ctrl+C` untuk menghentikan server.
+
+Untuk mengubah isi Guest Page, edit `src/main.jsx`. Untuk mengatur gaya global, edit `src/styles.css`. Vite akan memperbarui tampilan di browser saat perubahan disimpan.
+
+## Membuat dan memeriksa build produksi
+
+Jalankan kedua perintah berikut secara berurutan dari folder proyek.
+
+```sh
+npm run build
+npm run preview
+```
+
+Perintah pertama menghasilkan berkas siap unggah di folder `dist/`. Perintah kedua menjalankan pratinjau lokal dari hasil build. Buka alamat yang muncul di terminal untuk memeriksanya. Jika kode berubah, jalankan kembali proses build sebelum melihat pratinjau.
