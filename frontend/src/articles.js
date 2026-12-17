@@ -1,4 +1,4 @@
-﻿export const subjects = [
+export const subjects = [
   ['Agronomy', 'Crops and cultivation'],
   ['Soil Science', 'Soil health and fertility'],
   ['Horticulture', 'Fruit and vegetables'],
@@ -20,11 +20,22 @@ export const articles = [
   issue: Math.ceil(Number(date.slice(5, 7)) / 3),
 }))
 
-export function filterArticles({ q = '', category = '', year = '', sort = '' }) {
+function editionId({ year, volume, issue }) {
+  return `${year}-${volume}-${issue}`
+}
+
+export const editions = Array.from(new Map(articles.map(article => {
+  const { year, volume, issue } = article
+  const id = editionId(article)
+  return [id, { id, year, issue, label: `Vol. ${volume} No. ${issue} (${year})` }]
+})).values()).sort((a, b) => b.year - a.year || b.issue - a.issue)
+
+export function filterArticles({ q = '', category = '', year = '', sort = '', edition = '' }) {
   const terms = q.trim().toLowerCase().split(/\s+/)
   return articles.filter(a => {
     const text = [a.title, a.author, a.category, a.keywords].join(' ').toLowerCase()
-    return (!category || category === a.category) && (!year || year === a.year)
+    return (!edition || editionId(a) === edition)
+      && (!category || category === a.category) && (!year || year === a.year)
       && terms.every(term => text.includes(term))
   }).sort((a, b) => sort === 'title' ? a.title.localeCompare(b.title)
     : sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date))

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { articles, subjects, filterArticles } from './articles'
+import { articles, editions, subjects, filterArticles } from './articles'
 
 const years = [...new Set(articles.map(a => a.year))].sort().reverse()
 
@@ -21,13 +21,14 @@ function Article({ article }) {
 }
 
 export default function Filter({ params }) {
-  const { q = '', category = '', year = '', sort = '' } = params
+  const { q = '', category = '', year = '', sort = '', edition = '' } = params
+  const selected = editions.find(item => item.id === edition)
   const [query, setQuery] = useState(q)
   useEffect(() => setQuery(q), [q])
   const results = filterArticles(params)
   function apply(change) {
     const search = new URLSearchParams()
-    for (const [key, value] of Object.entries({ q: query.trim(), category, year, sort, ...change })) {
+    for (const [key, value] of Object.entries({ q: query.trim(), category, year, sort, edition, ...change })) {
       if (value) search.set(key, value)
     }
     window.location.hash = search.size ? 'filter?' + search : 'filter'
@@ -45,6 +46,11 @@ export default function Filter({ params }) {
         </label>
         <button className="action dark h-14 px-4">Search</button>
       </div>
+      {edition && <div className="flex flex-wrap gap-4 items-center">
+        <a className="underline" href="#archives">Archives</a>
+        <span>{selected?.label || 'Unknown issue'}</span>
+        <button type="button" className="more" onClick={() => apply({ edition: '' })}>Remove issue ×</button>
+      </div>}
       <fieldset className="min-w-0">
         <legend className="mb-2 leading-[17px]">Category</legend>
         <div className="flex flex-wrap gap-2 items-center">
@@ -56,7 +62,7 @@ export default function Filter({ params }) {
       </fieldset>
       <div className="grid sm:grid-cols-2 gap-6">
         <label className="field">Year
-          <select value={year} onChange={e => apply({ year: e.target.value })}>
+          <select value={selected?.year || year} onChange={e => apply({ year: e.target.value, edition: '' })}>
             <option value="">Select year</option>
             {years.map(y => <option key={y}>{y}</option>)}
           </select>
@@ -72,7 +78,7 @@ export default function Filter({ params }) {
     </form>
     <div className="flex flex-wrap justify-between gap-3">
       <h2 aria-live="polite" className="display text-[28px] leading-8">Results ({results.length} article{results.length === 1 ? '' : 's'} found)</h2>
-      {(query || q || category || year || sort) && <button className="more" onClick={() => { setQuery(''); window.location.hash = 'filter' }}>Reset filters</button>}
+      {(query || q || category || year || sort || edition) && <button className="more" onClick={() => { setQuery(''); window.location.hash = 'filter' }}>Reset filters</button>}
     </div>
     <div className="grid gap-4">
       {results.map(article => <Article key={article.date} article={article} />)}
