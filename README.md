@@ -4,7 +4,7 @@ Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan
 
 Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
 
-Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, Privacy Statement, Contact, Editorial Board, Reviewer Board, Focus and Scope, Peer Review Process, Publication Ethics, Copyright Notice, Copyright Statement, Article Processing Charges (APC), Plagiarism Policy, Open Access Statement, dan Journal Indexing tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Pilih Journal Policy → Focus and Scope di sidebar, Read more pada kartu Focus and Scope di Home, atau tautan ruang lingkup di Submissions setelah login untuk melihat lima bidang penelitian. Isi profil dan kebijakan jurnal masih berupa contoh.
+Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, Privacy Statement, Contact, Editorial Board, Reviewer Board, Focus and Scope, Peer Review Process, Publication Ethics, Copyright Notice, Copyright Statement, Article Processing Charges (APC), Plagiarism Policy, Open Access Statement, Journal Indexing, dan Publication Frequency tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Pilih Journal Policy → Focus and Scope di sidebar, Read more pada kartu Focus and Scope di Home, atau tautan ruang lingkup di Submissions setelah login untuk melihat lima bidang penelitian. Isi profil dan kebijakan jurnal masih berupa contoh.
 
 Pilih kartu Subject Areas di Home atau buka menu Filter untuk mencari artikel berdasarkan judul, penulis, atau kata kunci. Hasil dapat disaring menurut kategori dan tahun serta diurutkan berdasarkan tanggal atau judul. Pilih Browse archives di Home atau Archives di menu utama untuk melihat edisi jurnal. Klik kartu edisi untuk membuka artikel edisi tersebut di Filter. Pilih Remove issue untuk melepas batasan edisi atau Reset filters untuk menampilkan semua artikel. Enam artikel dan PDF di `frontend/public/samples/` adalah contoh fiktif. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
 
@@ -37,6 +37,8 @@ Pilih Journal Policy → Plagiarism Policy untuk membaca contoh panduan orisinal
 Buka Open Access Statement lewat Journal Policy di sidebar atau Read more pada kartu Open Access Statement di Home. Teks dan penanda lisensi hanya contoh untuk demo.
 
 Pilih Journal Policy → Journal Indexing di sidebar untuk melihat delapan tempat logo. Kotak tersebut belum berisi logo atau tautan pengindeks.
+
+Pilih Journal Policy → Publication Frequency untuk melihat tiga edisi contoh terbaru. Bulan terbit mengikuti tanggal artikel contoh di setiap edisi. Klik nomor edisi untuk melihat artikelnya atau View all issues in Archives untuk membuka seluruh arsip.
 
 ## Menjalankan proyek di komputer lokal
 

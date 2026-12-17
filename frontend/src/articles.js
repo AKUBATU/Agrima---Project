@@ -25,9 +25,9 @@ function editionId({ year, volume, issue }) {
 }
 
 export const editions = Array.from(new Map(articles.map(article => {
-  const { year, volume, issue } = article
+  const { year, volume, issue, date } = article
   const id = editionId(article)
-  return [id, { id, year, issue, label: `Vol. ${volume} No. ${issue} (${year})` }]
+  return [id, { id, year, volume, issue, date, label: `Vol. ${volume} No. ${issue} (${year})` }]
 })).values()).sort((a, b) => b.year - a.year || b.issue - a.issue)
 
 export function filterArticles({ q = '', category = '', year = '', sort = '', edition = '',
