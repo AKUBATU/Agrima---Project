@@ -24,7 +24,7 @@ export function validatePasswords(form) {
   repeat.setCustomValidity(repeat.value && repeat.value !== password.value ? 'Passwords do not match.' : '')
 }
 
-export default function Register() {
+export function RegistrationForm({ submission = false }) {
   const [complete, setComplete] = useState(false)
   const heading = useRef(null)
   useEffect(() => {
@@ -40,19 +40,18 @@ export default function Register() {
     setComplete(true)
   }
 
-  return <main className="grid content-start gap-8 min-w-0">
-    <div>
-      <p className="caption text-[13px] leading-4 mb-2.5">Account</p>
-      <h1 className="display text-5xl leading-[50px]">Register</h1>
-    </div>
-    {complete ? <section className="panel p-6 grid justify-items-start gap-4">
+  return complete ? <section className="panel p-6 grid justify-items-start gap-4">
       <h2 className="heading" ref={heading} tabIndex={-1}>Registration simulation complete</h2>
       <p>Your details passed validation. No account was created and no information was saved.</p>
+      {submission && <a className="more" href="#login?next=submissions">Login with the demo account</a>}
       <a href="#home" className="action dark rounded-lg px-5 h-14">Back to Home</a>
       <button className="more" onClick={() => setComplete(false)}>Try again</button>
     </section> : <form className="grid gap-6" autoComplete="off" onSubmit={submit}
       onInput={event => validatePasswords(event.currentTarget)}>
-      <p className="muted text-base leading-6">* Required fields. This is a demo. Use sample data and a test password.</p>
+      <p className="muted text-base leading-6">
+        {submission && 'Create an account and log in before submitting a manuscript. '}
+        * Required fields. This is a demo. Use sample data and a test password.
+      </p>
       <h2 className="display text-[28px] leading-8">Profile</h2>
       <div className="grid sm:grid-cols-2 gap-6">
         <Field label="Given Name" name="givenName" />
@@ -81,8 +80,17 @@ export default function Register() {
         placeholder="Subject areas you can review, separated by commas" />
       <div className="flex items-center gap-4">
         <button className="action dark rounded-lg h-14 px-4">Register</button>
-        <a href="#login" className="action rounded-lg bg-white border border-[#ddd] h-[58px] px-4">Login</a>
+        <a href={submission ? '#login?next=submissions' : '#login'} className="action rounded-lg bg-white border border-[#ddd] h-[58px] px-4">Login</a>
       </div>
-    </form>}
+    </form>
+}
+
+export default function Register() {
+  return <main className="grid content-start gap-8 min-w-0">
+    <div>
+      <p className="caption text-[13px] leading-4 mb-2.5">Account</p>
+      <h1 className="display text-5xl leading-[50px]">Register</h1>
+    </div>
+    <RegistrationForm />
   </main>
 }

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
+import EditorialMasthead from './EditorialMasthead'
+import Submissions from './Submissions'
 import Register from './Register'
 import Search from './Search'
 import About, { topics } from './About'
@@ -8,6 +10,11 @@ import Archives from './Archives'
 import Filter from './Filter'
 import { subjects } from './articles'
 import './styles.css'
+
+const sidebarRoutes = {
+  'Online Submission': 'submissions',
+  'Editorial Board': 'editorial-masthead',
+}
 
 const groups = [
   ['Author Information', 'Author Guidelines', 'Online Submission', 'Manuscript Template'],
@@ -35,13 +42,18 @@ function Header({ title, signedIn, onLogout }) {
   </header>
 }
 
-function Sidebar({ open }) {
+function Sidebar({ open, route }) {
   return <aside className="grid gap-6 content-start leading-6">
     {groups.map(([title, ...links], index) =>
       <section key={title} className={'grid gap-2 p-4 ' + (index === 0 ? 'dark rounded-[10px]' : 'panel')}>
         <h2 className="caption">{title}</h2>
-        {index === 0 && <a className="action bg-white text-[#222] h-14" href="#submit">Start writing your paper now!</a>}
+        {index === 0 && <a className="action bg-white text-[#222] h-14" href="#submissions">Start writing your paper now!</a>}
         {links.map(link => {
+          const destination = sidebarRoutes[link]
+          if (destination) {
+            return <a key={link} className="hover:underline aria-[current=page]:underline"
+              href={`#${destination}`} aria-current={route === destination ? 'page' : undefined}>{link}</a>
+          }
           const topic = topics.find(item => item.title === link)
           return topic
             ? <a key={link} className="hover:underline" href={`#about/${topic.id}`}>{link}</a>
@@ -64,7 +76,7 @@ function Home({ open, signedIn }) {
       <p className="display muted text-2xl leading-8">[Full Journal Name]</p>
       <p className="muted text-xl leading-6">Open-access peer-reviewed journal</p>
       <div className="flex flex-wrap gap-3">
-        <a href="#submit" className="action dark h-14 w-[166px]">Submit a manuscript</a>
+        <a href="#submissions" className="action dark h-14 w-[166px]">Submit a manuscript</a>
         <a href="#archives" className="action border border-[#ddd] bg-white h-14 w-[163px]">Browse archives</a>
       </div>
     </section>
@@ -134,7 +146,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -164,17 +176,22 @@ function App() {
   return <div id="home">
     <Header title={title} signedIn={signedIn} onLogout={logout} />
     <div className="wrap">
-      <div className="py-4 leading-6"><a href="#home">Home</a> / {title}</div>
+      <div className="py-4 leading-6"><a href="#home">Home</a> / {(route === 'submissions' || route === 'editorial-masthead') && <><a href="#about">About</a> / </>}{title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
-        {route === 'login' ? <Login signedIn={signedIn} onLogin={remember => updateSession(true, remember)}
+        {route === 'login' ? <Login signedIn={signedIn} onLogin={remember => {
+            updateSession(true, remember)
+            if (params.next === 'submissions') window.location.hash = 'submissions'
+          }}
           onLogout={logout} storageError={storageError} />
+          : route === 'editorial-masthead' ? <EditorialMasthead />
+          : route === 'submissions' ? <Submissions signedIn={signedIn} />
           : route === 'register' ? <Register />
           : route === 'search' ? <Search key={hash} params={params} />
           : route === 'about' ? <About />
           : route === 'archives' ? <Archives />
           : route === 'filter' ? <Filter params={params} />
           : <Home open={open} signedIn={signedIn} />}
-        <Sidebar open={open} />
+        <Sidebar open={open} route={route} />
       </div>
     </div>
     <footer className="bg-white border-t border-[#ccc]">
