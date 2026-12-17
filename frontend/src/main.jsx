@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import AuthorGuidelines, { TemplateDownload } from './AuthorGuidelines'
 import PublicationFrequency from './PublicationFrequency'
 import JournalIndexing from './JournalIndexing'
 import OpenAccessStatement from './OpenAccessStatement'
@@ -40,6 +41,7 @@ const sidebarRoutes = {
   'Open Access Statement': 'open-access-statement',
   'Journal Indexing': 'journal-indexing',
   'Publication Frequency': 'publication-frequency',
+  'Author Guidelines': 'author-guidelines',
   'Contact Us': 'contact',
 }
 
@@ -76,6 +78,7 @@ function Sidebar({ open, route }) {
         <h2 className="caption">{title}</h2>
         {index === 0 && <a className="action bg-white text-[#222] h-14" href="#submissions">Start writing your paper now!</a>}
         {links.map(link => {
+          if (link === 'Manuscript Template') return <TemplateDownload key={link} compact />
           const destination = sidebarRoutes[link]
           if (destination) {
             return <a key={link} className="hover:underline aria-[current=page]:underline"
@@ -173,7 +176,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement', apc: 'Article Processing Charges (APC)', 'plagiarism-policy': 'Plagiarism Policy', 'open-access-statement': 'Open Access Statement', 'journal-indexing': 'Journal Indexing', 'publication-frequency': 'Publication Frequency' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope', 'peer-review-process': 'Peer Review Process', 'publication-ethics': 'Publication Ethics', 'copyright-notice': 'Copyright Notice', 'copyright-statement': 'Copyright Statement', apc: 'Article Processing Charges (APC)', 'plagiarism-policy': 'Plagiarism Policy', 'open-access-statement': 'Open Access Statement', 'journal-indexing': 'Journal Indexing', 'publication-frequency': 'Publication Frequency', 'author-guidelines': 'Author Guidelines' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -212,6 +215,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'author-guidelines' ? <AuthorGuidelines />
           : route === 'publication-frequency' ? <PublicationFrequency />
           : route === 'journal-indexing' ? <JournalIndexing />
           : route === 'open-access-statement' ? <OpenAccessStatement />
