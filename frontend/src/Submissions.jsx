@@ -1,4 +1,4 @@
-﻿import React from 'react'
+import React from 'react'
 import { RegistrationForm } from './Register'
 
 export default function Submissions({ signedIn }) {
@@ -10,7 +10,7 @@ export default function Submissions({ signedIn }) {
     {signedIn ? <section className="panel p-6 grid justify-items-start gap-4">
       <h2 className="heading">Signed in to the demo</h2>
       <p className="text-base">Manuscript upload and submission are not available in this preview.</p>
-      <a className="more" href="#about/focus-and-scope">Review the journal’s focus and scope →</a>
+      <a className="more" href="#focus-and-scope">Review the journal’s focus and scope →</a>
       <a className="action dark rounded-lg px-5 h-14" href="#home">Back to Home</a>
     </section> : <RegistrationForm submission />}
   </main>

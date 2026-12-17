@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import FocusAndScope from './FocusAndScope'
 import ReviewerBoard from './ReviewerBoard'
 import EditorialBoard from './EditorialBoard'
 import EditorialMasthead from './EditorialMasthead'
@@ -20,6 +21,7 @@ const sidebarRoutes = {
   'Editorial Masthead': 'editorial-masthead',
   'Editorial Board': 'editorial-board',
   'Reviewer Board': 'reviewer-board',
+  'Focus and Scope': 'focus-and-scope',
   'Contact Us': 'contact',
 }
 
@@ -103,7 +105,7 @@ function Home({ open, signedIn }) {
         {topics.map(({ id, title, summary }) => <article key={title} className="panel p-6 flex flex-col items-start gap-2">
           <h3 className="display text-[22px] leading-none">{title}</h3>
           <p className="muted leading-[21px]">{summary}</p>
-          <a className="more" href={`#about/${id}`} aria-label={`Read more about ${title}`}>Read more →</a>
+          <a className="more" href={sidebarRoutes[title] ? `#${sidebarRoutes[title]}` : `#about/${id}`} aria-label={`Read more about ${title}`}>Read more →</a>
         </article>)}
       </div>
     </section>
@@ -153,7 +155,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact', 'focus-and-scope': 'Focus and Scope' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -192,6 +194,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'focus-and-scope' ? <FocusAndScope />
           : route === 'reviewer-board' ? <ReviewerBoard />
           : route === 'editorial-board' ? <EditorialBoard />
           : route === 'editorial-masthead' ? <EditorialMasthead />
