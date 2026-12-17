@@ -1,32 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import About, { topics } from './About'
 import Archives from './Archives'
 import Filter from './Filter'
 import { subjects } from './articles'
 import './styles.css'
 
-const topics = [
-  ['Focus and Scope', 'What the journal publishes and who it is written for.'],
-  ['Peer Review Process', 'How submitted manuscripts are assessed before publication.'],
-  ['Open Access Statement', 'How articles can be read, shared and cited.'],
-]
 const groups = [
   ['Author Information', 'Author Guidelines', 'Online Submission', 'Manuscript Template'],
   ['Editorial Team', 'Editorial Board', 'Reviewer Board', 'Contact Us'],
   ['Journal Policy', 'Focus and Scope', 'Peer Review Process', 'Publication Ethics', 'Copyright Notice', 'Copyright Statement', 'APC', 'Plagiarism Policy', 'Open Access Statement', 'Journal Indexing', 'Publication Frequency'],
 ]
 
-function Header({ open, filtering, archiving }) {
+function Header({ open, title }) {
   const [expanded, setExpanded] = useState(false)
   return <header className="bg-white border-b border-[#ccc]">
     <div className="wrap flex min-h-20 items-center justify-between flex-wrap py-3">
       <a className="logo" href="#home">Agrima</a>
       <button className="lg:hidden" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? 'Close' : 'Menu'}</button>
       <nav onClick={() => setExpanded(false)} className={expanded ? 'navigation' : 'navigation hidden lg:flex'}>
-        <a href="#home" aria-current={!filtering && !archiving ? "page" : undefined}>Home</a>
-        <a href="#filter" aria-current={filtering ? "page" : undefined}>Filter</a>
-        <a href="#archives" aria-current={archiving ? "page" : undefined}>Archives</a>
-        <a href="#about">About</a>
+        <a href="#home" aria-current={title === 'Home' ? "page" : undefined}>Home</a>
+        <a href="#filter" aria-current={title === 'Filter' ? "page" : undefined}>Filter</a>
+        <a href="#archives" aria-current={title === 'Archives' ? "page" : undefined}>Archives</a>
+        <a href="#about" aria-current={title === 'About the Journal' ? 'page' : undefined}>About</a>
         <a href="#filter?focus=search" onClick={() => document.getElementById('search')?.focus()}>Search</a>
         {['Register', 'Login'].map(label => <button key={label} onClick={() => open(label)}>{label}</button>)}
       </nav>
@@ -40,7 +36,12 @@ function Sidebar({ open }) {
       <section key={title} className={'grid gap-2 p-4 ' + (index === 0 ? 'dark rounded-[10px]' : 'panel')}>
         <h2 className="caption">{title}</h2>
         {index === 0 && <a className="action bg-white text-[#222] h-14" href="#submit">Start writing your paper now!</a>}
-        {links.map(link => <button className="text-left hover:underline" key={link} onClick={() => open(link)}>{link}</button>)}
+        {links.map(link => {
+          const topic = topics.find(item => item.title === link)
+          return topic
+            ? <a key={link} className="hover:underline" href={`#about/${topic.id}`}>{link}</a>
+            : <button className="text-left hover:underline" key={link} onClick={() => open(link)}>{link}</button>
+        })}
       </section>)}
     <section className="panel p-4 grid gap-2">
       <h2 className="caption">Visitor counter</h2>
@@ -72,13 +73,13 @@ function Home({ open }) {
         </a>)}
       </div>
     </section>
-    <section className="section" id="about">
+    <section className="section">
       <h2 className="heading">About the journal</h2>
       <div className="grid gap-4 md:grid-cols-3">
-        {topics.map(([title, description]) => <article key={title} className="panel p-6 flex flex-col items-start gap-2">
+        {topics.map(({ id, title, summary }) => <article key={title} className="panel p-6 flex flex-col items-start gap-2">
           <h3 className="display text-[22px] leading-none">{title}</h3>
-          <p className="muted leading-[21px]">{description}</p>
-          <button className="more" onClick={() => open(title)}>Read more →</button>
+          <p className="muted leading-[21px]">{summary}</p>
+          <a className="more" href={`#about/${id}`} aria-label={`Read more about ${title}`}>Read more →</a>
         </article>)}
       </div>
     </section>
@@ -111,7 +112,8 @@ function App() {
   const [page, search] = hash.slice(1).split('?')
   const filtering = page === 'filter'
   const archiving = page === 'archives'
-  const title = archiving ? 'Archives' : filtering ? 'Filter' : 'Home'
+  const about = page === 'about' || page.startsWith('about/')
+  const title = about ? 'About the Journal' : archiving ? 'Archives' : filtering ? 'Filter' : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
     const navigate = () => setHash(window.location.hash)
@@ -120,7 +122,11 @@ function App() {
   }, [])
   useEffect(() => {
     document.title = title + ' | Agrima'
-    if (page === 'about' || page === 'submit') document.getElementById(page)?.scrollIntoView()
+    const target = page.startsWith('about/') || page === 'submit' ? document.getElementById(page) : null
+    if (target) {
+      target.focus({ preventScroll: true })
+      target.scrollIntoView()
+    }
     else window.scrollTo(0, 0)
   }, [page, title])
   useEffect(() => {
@@ -134,11 +140,11 @@ function App() {
     modal.current.showModal()
   }
   return <div id="home">
-    <Header open={open} filtering={filtering} archiving={archiving} />
+    <Header open={open} title={title} />
     <div className="wrap">
       <div className="py-4 leading-6"><a href="#home">Home</a> / {title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
-        {archiving ? <Archives /> : filtering ? <Filter params={params} /> : <Home open={open} />}
+        {about ? <About /> : archiving ? <Archives /> : filtering ? <Filter params={params} /> : <Home open={open} />}
         <Sidebar open={open} />
       </div>
     </div>
@@ -149,7 +155,7 @@ function App() {
     </footer>
     <dialog ref={modal} aria-labelledby="dialog-title" className="m-auto p-7 rounded-xl max-w-[90vw] backdrop:bg-black/40">
       <h2 className="heading" id="dialog-title">{selection}</h2>
-      <p className="my-5">This preview includes Home, Filter and Archives only.</p>
+      <p className="my-5">This preview includes Home, Filter, Archives and About only.</p>
       <button className="action dark px-6 py-3" onClick={() => modal.current.close()}>Close</button>
     </dialog>
   </div>
