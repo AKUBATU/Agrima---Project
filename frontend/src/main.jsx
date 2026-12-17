@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
+import PrivacyStatement from './PrivacyStatement'
 import EditorialMasthead from './EditorialMasthead'
 import Submissions from './Submissions'
 import Register from './Register'
@@ -146,7 +147,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'privacy-statement': 'Privacy Statement' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -176,13 +177,14 @@ function App() {
   return <div id="home">
     <Header title={title} signedIn={signedIn} onLogout={logout} />
     <div className="wrap">
-      <div className="py-4 leading-6"><a href="#home">Home</a> / {(route === 'submissions' || route === 'editorial-masthead') && <><a href="#about">About</a> / </>}{title}</div>
+      <div className="py-4 leading-6"><a href="#home">Home</a> / {['submissions', 'editorial-masthead', 'privacy-statement'].includes(route) && <><a href="#about">About</a> / </>}{title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
         {route === 'login' ? <Login signedIn={signedIn} onLogin={remember => {
             updateSession(true, remember)
             if (params.next === 'submissions') window.location.hash = 'submissions'
           }}
           onLogout={logout} storageError={storageError} />
+          : route === 'privacy-statement' ? <PrivacyStatement />
           : route === 'editorial-masthead' ? <EditorialMasthead />
           : route === 'submissions' ? <Submissions signedIn={signedIn} />
           : route === 'register' ? <Register />

@@ -72,7 +72,15 @@ export function RegistrationForm({ submission = false }) {
         <Field label="Repeat Password" name="repeat" type="password" autoComplete="new-password" />
       </div>
       <h2 className="display text-[28px] leading-8">Privacy Options</h2>
-      <Check required name="privacy">Yes, I agree to have my data collected and stored according to the privacy statement. *</Check>
+      <div className="flex items-center gap-4 min-h-10 leading-6">
+        <input id="privacy-consent" name="privacy" type="checkbox" required
+          className="size-6 shrink-0 accent-[#333]" aria-labelledby="privacy-text" />
+        <span id="privacy-text">
+          <label htmlFor="privacy-consent" className="cursor-pointer">Yes, I agree to have my data collected and stored according to the </label>
+          <a href="#privacy-statement" target="_blank" rel="noopener noreferrer" className="underline"
+            aria-label="Privacy Statement (opens in a new tab)">Privacy Statement</a>. *
+        </span>
+      </div>
       <Check name="notifications">Yes, I would like to be notified of new publications and announcements.</Check>
       <Check name="reviewer">Yes, I would like to be contacted with requests to review submissions to this journal.</Check>
       <h2 className="display text-[28px] leading-8">Reviewing Interests</h2>
