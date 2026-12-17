@@ -12,7 +12,7 @@ Siapkan Git, Node.js 22.18.0 atau versi 22.x yang lebih baru, dan npm. Pastikan 
 
 ### 1. Unduh proyek
 
-Jika proyek sudah tersedia di komputer, buka terminal di folder yang berisi `package.json` dan lanjutkan ke langkah 2.
+Jika proyek sudah tersedia di komputer, buka terminal di folder utama yang berisi `README.md` dan lanjutkan ke langkah 2.
 
 ```sh
 git clone https://github.com/AKUBATU/Agrima---Project.git
@@ -22,21 +22,22 @@ cd Agrima---Project
 ### 2. Instal dependensi dan jalankan aplikasi
 
 ```sh
+cd frontend
 npm install
 npm run dev
 ```
 
 Buka alamat `Local` yang ditampilkan Vite di terminal, biasanya <http://localhost:5173>. Biarkan terminal tetap berjalan selama pengembangan. Tekan `Ctrl+C` untuk menghentikan server.
 
-Untuk mengubah isi Guest Page, edit `src/main.jsx`. Untuk mengatur gaya global, edit `src/styles.css`. Vite akan memperbarui tampilan di browser saat perubahan disimpan.
+Untuk mengubah isi Guest Page, edit `frontend/src/main.jsx`. Untuk mengatur gaya global, edit `frontend/src/styles.css`. Vite akan memperbarui tampilan di browser saat perubahan disimpan.
 
 ## Membuat dan memeriksa build produksi
 
-Jalankan kedua perintah berikut secara berurutan dari folder proyek.
+Jalankan kedua perintah berikut secara berurutan dari folder `frontend/`.
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Perintah pertama menghasilkan berkas siap unggah di folder `dist/`. Perintah kedua menjalankan pratinjau lokal dari hasil build. Buka alamat yang muncul di terminal untuk memeriksanya. Jika kode berubah, jalankan kembali proses build sebelum melihat pratinjau.
+Perintah pertama menghasilkan berkas siap unggah di folder `frontend/dist/`. Perintah kedua menjalankan pratinjau lokal dari hasil build. Buka alamat yang muncul di terminal untuk memeriksanya. Jika kode berubah, jalankan kembali proses build sebelum melihat pratinjau.
