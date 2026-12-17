@@ -44,6 +44,38 @@ Pilih Author Information → Author Guidelines untuk membaca panduan dan mencent
 
 Klik judul di Filter atau Search untuk membuka Article Detail. Dari Archives atau Publication Frequency, pilih edisi dahulu. Gunakan Download PDF untuk mengunduh contoh dan Copy citation untuk menyalin sitasi. DOI, halaman, dan afiliasi bersifat fiktif.
 
+## Panduan lokasi kode
+
+Aplikasi React berada di `frontend/`. Saat backend mulai dikembangkan, tempatkan kode server di `backend/` sejajar dengan `frontend/`. Simpan kredensial server di luar kode klien.
+
+| Bagian yang ingin diubah | Lokasi di frontend |
+| --- | --- |
+| Titik masuk dan kerangka aplikasi | [src/main.jsx](frontend/src/main.jsx) dan [src/App.jsx](frontend/src/App.jsx) |
+| Rute dan judul 25 halaman sesuai urutan Figma | [src/routes/guestRoutes.js](frontend/src/routes/guestRoutes.js) |
+| Kelompok menu sidebar dan tautan kartu Home | [src/routes/navigation.js](frontend/src/routes/navigation.js) |
+| Navbar, sidebar, footer | [src/components/layout/](frontend/src/components/layout/) |
+| Form Register dan Submissions | [src/components/forms/RegistrationForm.jsx](frontend/src/components/forms/RegistrationForm.jsx) |
+| Kartu artikel dan tampilan kebijakan bersama | [src/components/articles/](frontend/src/components/articles/) dan [src/components/policies/](frontend/src/components/policies/) |
+| Data contoh artikel, editor, dan topik jurnal | [src/data/](frontend/src/data/) |
+| Simulasi login dan sesi | [src/services/demoAuth.js](frontend/src/services/demoAuth.js) |
+| Tailwind dan gaya global | [src/styles/global.css](frontend/src/styles/global.css) |
+| PDF contoh dan template Word | [public/](frontend/public/) |
+
+### Halaman Guest
+
+Semua jalur berikut relatif terhadap [frontend/src/pages/guest/](frontend/src/pages/guest/).
+
+| Folder | Nomor Figma dan nama file |
+| --- | --- |
+| `Home.jsx` | 01 Home |
+| `articles/` | 02 Filter, 03 Archives, 05 Search, 25 ArticleDetail |
+| `account/` | 06 Register, 07 Login |
+| `authors/` | 08 Submissions, 24 AuthorGuidelines |
+| `journal/` | 04 About, 09 EditorialMasthead, 10 PrivacyStatement, 11 Contact, 12 EditorialBoard, 13 ReviewerBoard |
+| `policies/` | 14–23, dari FocusAndScope sampai PublicationFrequency |
+
+Untuk menambah halaman Guest, buat komponen `.jsx` di folder fitur, lalu daftarkan di `guestRoutes.js`. Jika perlu, tambahkan tautan di `navigation.js` atau `Header.jsx`. Saat API tersedia, tempatkan fungsi permintaan di `src/services/` agar komponen halaman tidak perlu mengatur koneksi ke server.
+
 ## Menjalankan proyek di komputer lokal
 
 Siapkan Git, Node.js 22.18.0 atau versi 22.x yang lebih baru, dan npm. Pastikan terminal dapat mengakses registry npm saat mengunduh dependensi.
@@ -67,7 +99,7 @@ npm run dev
 
 Buka alamat `Local` yang ditampilkan Vite di terminal, biasanya <http://localhost:5173>. Biarkan terminal tetap berjalan selama pengembangan. Tekan `Ctrl+C` untuk menghentikan server.
 
-Untuk mengubah isi Guest Page, edit `frontend/src/main.jsx`. Untuk mengatur gaya global, edit `frontend/src/styles.css`. Vite akan memperbarui tampilan di browser saat perubahan disimpan.
+Vite memperbarui tampilan saat berkas disimpan. Untuk memeriksa tata letak, buka `/visual-check/` pada alamat server pengembangan.
 
 ## Membuat dan memeriksa build produksi
 

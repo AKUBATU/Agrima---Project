@@ -1,4 +1,5 @@
-﻿import React from 'react'
+import { TemplateDownload } from '../../../components/TemplateDownload'
+import React from 'react'
 
 const sections = [
   ['Manuscript preparation', 'Use the editable Word template as a starting point. Replace all bracketed prompts and remove the sample instructions. Give the article a descriptive title, list authors in the agreed order and identify each author’s affiliation. Include an email address for the corresponding author.'],
@@ -11,13 +12,6 @@ const checklist = [
   'Main text and section headings follow the template.',
   'Tables and figures have captions, and references match the citations.',
 ]
-
-export function TemplateDownload({ compact = false }) {
-  return <a download href={import.meta.env.BASE_URL + 'Agrima-Manuscript-Template.docx'}
-    className={compact ? 'hover:underline' : 'action dark rounded-lg min-h-14 px-4 py-3 justify-self-start text-center text-sm'}>
-    {compact ? 'Manuscript Template' : 'Download Manuscript Template'}
-  </a>
-}
 
 export default function AuthorGuidelines() {
   return <main className="grid min-w-0 content-start gap-8">

@@ -1,5 +1,5 @@
 import React from 'react'
-import { RegistrationForm } from './Register'
+import { RegistrationForm } from '../../../components/forms/RegistrationForm'
 
 export default function Submissions({ signedIn }) {
   return <main className="grid content-start gap-8 min-w-0">

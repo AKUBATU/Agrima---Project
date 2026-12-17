@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agrima | Pemeriksaan tampilan</title>
+<style>
+body{font:15px/1.5 system-ui;margin:24px;color:#222;background:#f5f5f5}h1{font-size:24px;margin:0}
+iframe{display:block;border:0;background:white;transform-origin:top left}#preview{overflow:auto;border:1px solid #ccc;background:#ddd}button,select{font:inherit;padding:6px 10px;margin:0 6px 12px 0}button{cursor:pointer}li{margin:6px 0}#work{position:absolute;left:-2000px;top:0}
+</style>
+<h1>Agrima · Pemeriksaan tampilan</h1>
+<p id="status">Menyiapkan pemeriksaan…</p>
+<select id="page" aria-label="Halaman"></select><select id="width" aria-label="Lebar layar"><option>390</option><option>768</option><option>1440</option></select>
+<button id="run">Uji ulang</button><button id="save" disabled>Unduh laporan</button>
+<div id="preview"><iframe title="Pratinjau" id="view"></iframe></div>
+<ul id="issues"></ul>
+<iframe id="work" title="Pengukuran" tabindex="-1" aria-hidden="true"></iframe>
+<script type="module">
+const routes='home filter archives about search register login submissions editorial-masthead privacy-statement contact editorial-board reviewer-board focus-and-scope peer-review-process publication-ethics copyright-notice copyright-statement apc plagiarism-policy open-access-statement journal-indexing publication-frequency author-guidelines article-detail?id=rice-seasons'.split(' ')
+const $=s=>document.getElementById(s)
+const results=[]
+const sizes={390:844,768:1024,1440:900}
+const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+function show(){
+ const frame=$('view'),width=+$('width').value
+ frame.width=width
+ frame.height=sizes[width]
+ frame.src='/#'+$('page').value
+}
+routes.forEach((route,i)=>$('page').add(new Option((i+1)+' · '+route.split('?')[0],route)))
+$('width').onchange=$('page').onchange=show
+show()
+async function audit(){
+ $('run').disabled=true
+ $('save').disabled=true
+ $('issues').replaceChildren()
+ results.length=0
+ const frame=$('work')
+ for(const width of [390,768,1440]){
+  frame.width=width
+  frame.height=sizes[width]
+  for(const route of routes){
+   $('status').textContent='Memeriksa '+route+' · '+width+' px · '+results.length+'/75'
+   const errors=[]
+   try{
+    const loaded=new Promise(resolve=>frame.onload=()=>resolve(true))
+    frame.src='/?visual-check='+width+'-'+route.split('?')[0]+'#'+route
+    if (!await Promise.race([loaded,pause(10000)])) throw Error('Waktu muat melebihi 10 detik')
+    const doc=frame.contentDocument
+    if(doc.location.hash!=='#'+route)throw Error('Rute tidak sesuai')
+    for(let i=0;i<30&&!doc.querySelector('main h1');i++)await pause(50)
+    if(!doc.querySelector('main h1'))throw Error('Halaman gagal dimuat')
+    await Promise.race([doc.fonts.ready,pause(1500)])
+    const root=doc.documentElement
+    if(root.scrollWidth>root.clientWidth+1)errors.push('Lebar konten '+root.scrollWidth+' px melebihi '+root.clientWidth+' px')
+    for(const el of doc.querySelectorAll('h1,h2,h3,p,button,a,select,li,label')){
+     if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)errors.push('Isi melebar pada '+el.tagName+' '+el.textContent.trim().slice(0,38))
+    }
+    const menu=doc.querySelector('header button')
+    if(width<1024){
+     menu.click();await pause(100)
+     if(!doc.querySelector('nav').offsetHeight)errors.push('Menu tidak terbuka')
+     if(root.scrollWidth>root.clientWidth+1)errors.push('Menu keluar layar')
+     menu.click()
+    }
+    if(width===1440&&doc.querySelector('aside').getBoundingClientRect().left<doc.querySelector('main').getBoundingClientRect().right-1)errors.push('Sidebar bertumpuk')
+   }catch(e){errors.push(e.message)}
+   results.push({route,width,errors})
+   if(errors.length){
+    const item=document.createElement('li'),link=document.createElement('button')
+    link.textContent=route+' · '+width
+    link.onclick=()=>{$('page').value=route;$('width').value=width;show()}
+    item.append(link,errors.join(' / '));$('issues').append(item)
+   }
+  }
+ }
+ $('status').textContent='Selesai · '+results.length+' pemeriksaan · '+results.filter(r=>r.errors.length).length+' tampilan perlu ditinjau. Pemeriksaan otomatis mencakup lebar konten, menu dan posisi sidebar.'
+ $('run').disabled=false
+ $('save').disabled=false
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(results,null,2)],{type:'application/json'}))
+ a.download='agrima-visual.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+$('run').onclick=audit
+audit()
+</script>
+</html>
+

@@ -1,5 +1,5 @@
-﻿import React, { useRef, useState } from 'react'
-import { articles, editionId } from './articles'
+import React, { useRef, useState } from 'react'
+import { articles, editionId } from '../../../data/articles'
 
 function Citation({ text }) {
   const citation = useRef(null)

@@ -1,5 +1,5 @@
-﻿import React from 'react'
-import { editions } from './articles'
+import React from 'react'
+import { editions } from '../../../data/articles'
 
 export default function Archives() {
   return <main className="grid min-w-0 content-start gap-8">

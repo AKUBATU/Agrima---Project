@@ -1,5 +1,5 @@
-﻿import React from 'react'
-import { editions } from './articles'
+import React from 'react'
+import { editions } from '../../../data/articles'
 
 const monthName = new Intl.DateTimeFormat('en', { month: 'long', timeZone: 'UTC' })
 

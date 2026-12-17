@@ -1,5 +1,5 @@
 import React from 'react'
-import StatementPage from './StatementPage'
+import StatementPage from '../../../components/policies/StatementPage'
 
 export default function OpenAccessStatement() {
   return <StatementPage title="Open Access Statement">

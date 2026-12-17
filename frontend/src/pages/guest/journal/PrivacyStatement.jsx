@@ -1,4 +1,4 @@
-import PolicyPage from './PolicyPage'
+import PolicyPage from '../../../components/policies/PolicyPage'
 import React from 'react'
 
 const sections = [

@@ -1,5 +1,5 @@
-﻿import React from 'react'
-import { boardMembers } from './editors'
+import React from 'react'
+import { boardMembers } from '../../../data/editors'
 
 export default function EditorialBoard() {
   return <main className="grid content-start gap-8 min-w-0">

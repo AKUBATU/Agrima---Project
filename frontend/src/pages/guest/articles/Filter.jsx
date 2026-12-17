@@ -1,6 +1,6 @@
-import Article from './Article'
+import Article from '../../../components/articles/Article'
 import React, { useEffect, useState } from 'react'
-import { articles, editions, subjects, filterArticles } from './articles'
+import { articles, editions, subjects, filterArticles } from '../../../data/articles'
 
 const years = [...new Set(articles.map(a => a.year))].sort().reverse()
 

@@ -1,5 +1,5 @@
-﻿import React from 'react'
-import { subjects } from './articles'
+import React from 'react'
+import { subjects } from '../../../data/articles'
 
 const scope = {
   Agronomy: [

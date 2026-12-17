@@ -1,6 +1,6 @@
-﻿import React, { useState } from 'react'
-import Article from './Article'
-import { filterArticles, subjects } from './articles'
+import React, { useState } from 'react'
+import Article from '../../../components/articles/Article'
+import { filterArticles, subjects } from '../../../data/articles'
 
 export default function Search({ params }) {
   const [error, setError] = useState('')
