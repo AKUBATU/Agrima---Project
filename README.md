@@ -4,13 +4,15 @@ Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan
 
 Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
 
-Halaman Home, Filter, Archives, About the Journal, Search, dan Register tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
+Halaman Home, Filter, Archives, About the Journal, Search, Register, dan Login tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
 
 Pilih kartu Subject Areas di Home atau buka menu Filter untuk mencari artikel berdasarkan judul, penulis, atau kata kunci. Hasil dapat disaring menurut kategori dan tahun serta diurutkan berdasarkan tanggal atau judul. Pilih Browse archives di Home atau Archives di menu utama untuk melihat edisi jurnal. Klik kartu edisi untuk membuka artikel edisi tersebut di Filter. Pilih Remove issue untuk melepas batasan edisi atau Reset filters untuk menampilkan semua artikel. Enam artikel dan PDF di `frontend/public/samples/` adalah contoh fiktif. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
 
 Menu Search mendukung pencarian berdasarkan kata kunci, nama penulis, kategori (Section), dan rentang tanggal publikasi. Kedua tanggal batas ikut dihitung. Tekan Search tanpa mengisi kolom untuk melihat semua artikel. Pilih Reset search untuk mengosongkan pencarian.
 
-Pilih Register di menu atau di bagian bawah Home untuk mencoba simulasi pendaftaran. Gunakan data contoh dan kata sandi uji. Setelah validasi berhasil, formulir dikosongkan. Aplikasi tidak mengirim data pendaftaran ke server, menyimpan kata sandi, atau membuat akun. Login belum tersedia.
+Pilih Register di menu atau di bagian bawah Home untuk mencoba simulasi pendaftaran. Gunakan data contoh dan kata sandi uji. Setelah validasi berhasil, formulir dikosongkan. Aplikasi tidak mengirim data pendaftaran ke server, menyimpan kata sandi, atau membuat akun.
+
+Untuk mencoba Login, gunakan username `demo` dan password `agrima123`. Akun ini hanya untuk simulasi frontend. Aplikasi menyimpan penanda sesi di `sessionStorage` untuk tab aktif atau di `localStorage` jika Keep me logged in dicentang. Logout menghapus penanda tersebut. Forgot your password? menampilkan petunjuk akun demo tanpa mengirim email.
 
 ## Menjalankan proyek di komputer lokal
 
@@ -47,3 +49,8 @@ npm run preview
 ```
 
 Perintah pertama menghasilkan berkas siap unggah di folder `frontend/dist/`. Perintah kedua menjalankan pratinjau lokal dari hasil build. Buka alamat yang muncul di terminal untuk memeriksanya. Jika kode berubah, jalankan kembali proses build sebelum melihat pratinjau.
+
+### Akun untuk pengujian
+
+Username: demo
+Password: agrima123 

@@ -24,7 +24,7 @@ export function validatePasswords(form) {
   repeat.setCustomValidity(repeat.value && repeat.value !== password.value ? 'Passwords do not match.' : '')
 }
 
-export default function Register({ open }) {
+export default function Register() {
   const [complete, setComplete] = useState(false)
   const heading = useRef(null)
   useEffect(() => {
@@ -81,8 +81,7 @@ export default function Register({ open }) {
         placeholder="Subject areas you can review, separated by commas" />
       <div className="flex items-center gap-4">
         <button className="action dark rounded-lg h-14 px-4">Register</button>
-        <button type="button" className="action rounded-lg bg-white border border-[#ddd] h-[58px] px-4"
-          onClick={() => open('Login')}>Login</button>
+        <a href="#login" className="action rounded-lg bg-white border border-[#ddd] h-[58px] px-4">Login</a>
       </div>
     </form>}
   </main>

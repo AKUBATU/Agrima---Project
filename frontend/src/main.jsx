@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import Login, { readDemoSession, saveDemoSession } from './Login'
 import Register from './Register'
 import Search from './Search'
 import About, { topics } from './About'
@@ -14,7 +15,7 @@ const groups = [
   ['Journal Policy', 'Focus and Scope', 'Peer Review Process', 'Publication Ethics', 'Copyright Notice', 'Copyright Statement', 'APC', 'Plagiarism Policy', 'Open Access Statement', 'Journal Indexing', 'Publication Frequency'],
 ]
 
-function Header({ open, title }) {
+function Header({ title, signedIn, onLogout }) {
   const [expanded, setExpanded] = useState(false)
   return <header className="bg-white border-b border-[#ccc]">
     <div className="wrap flex min-h-20 items-center justify-between flex-wrap py-3">
@@ -27,7 +28,8 @@ function Header({ open, title }) {
         <a href="#about" aria-current={title === 'About the Journal' ? 'page' : undefined}>About</a>
         <a href="#search" aria-current={title === 'Search' ? 'page' : undefined}>Search</a>
         <a href="#register" aria-current={title === 'Register' ? 'page' : undefined}>Register</a>
-        <button onClick={() => open('Login')}>Login</button>
+        {signedIn ? <button onClick={onLogout}>Logout</button>
+          : <a href="#login" aria-current={title === 'Login' ? 'page' : undefined}>Login</a>}
       </nav>
     </div>
   </header>
@@ -54,7 +56,7 @@ function Sidebar({ open }) {
   </aside>
 }
 
-function Home({ open }) {
+function Home({ open, signedIn }) {
   return <main className="grid gap-8 min-w-0">
     <div className="caption leading-10 text-[13px]">Home</div>
     <section className="grid gap-4 pb-10">
@@ -100,21 +102,39 @@ function Home({ open }) {
       </div>
     </section>
     <section id="submit" className="dark rounded-xl p-8 flex flex-wrap items-center justify-between gap-6">
-      <div><h2 className="display text-[28px] leading-8 mb-1.5">Want to submit a manuscript?</h2>
-        <p className="text-base leading-[19px]">Register or log in to submit and track your work.</p></div>
-      <div className="flex gap-3 items-center">
-        <a className="action bg-white text-[#222] rounded-lg px-6 py-4" href="#register">Register</a>
-        <button className="action rounded-lg border px-6 py-4" onClick={() => open('Login')}>Login</button>
-      </div>
+      {signedIn ? <>
+        <p className="text-base">You are signed in to the demo. Manuscript submission is not available yet.</p>
+        <a className="action rounded-lg border px-6 py-4" href="#login">Demo account</a>
+      </> : <>
+        <div><h2 className="display text-[28px] leading-8 mb-1.5">Want to submit a manuscript?</h2>
+          <p className="text-base leading-[19px]">Register or log in to submit and track your work.</p></div>
+        <div className="flex gap-3 items-center">
+          <a className="action bg-white text-[#222] rounded-lg px-6 py-4" href="#register">Register</a>
+          <a className="action rounded-lg border px-6 py-4" href="#login">Login</a>
+        </div>
+      </>}
     </section>
   </main>
 }
 
 function App() {
+  const [signedIn, setSignedIn] = useState(readDemoSession)
+  const [storageError, setStorageError] = useState(false)
+
+  function updateSession(active, remember) {
+    setStorageError(!saveDemoSession(active, remember))
+    setSignedIn(active)
+  }
+
+  function logout() {
+    updateSession(false)
+    window.location.hash = 'login'
+  }
+
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -142,16 +162,18 @@ function App() {
     modal.current.showModal()
   }
   return <div id="home">
-    <Header open={open} title={title} />
+    <Header title={title} signedIn={signedIn} onLogout={logout} />
     <div className="wrap">
       <div className="py-4 leading-6"><a href="#home">Home</a> / {title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
-        {route === 'register' ? <Register open={open} />
+        {route === 'login' ? <Login signedIn={signedIn} onLogin={remember => updateSession(true, remember)}
+          onLogout={logout} storageError={storageError} />
+          : route === 'register' ? <Register />
           : route === 'search' ? <Search key={hash} params={params} />
           : route === 'about' ? <About />
           : route === 'archives' ? <Archives />
           : route === 'filter' ? <Filter params={params} />
-          : <Home open={open} />}
+          : <Home open={open} signedIn={signedIn} />}
         <Sidebar open={open} />
       </div>
     </div>
