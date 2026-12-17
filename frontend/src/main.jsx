@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import Search from './Search'
 import About, { topics } from './About'
 import Archives from './Archives'
 import Filter from './Filter'
@@ -23,7 +24,7 @@ function Header({ open, title }) {
         <a href="#filter" aria-current={title === 'Filter' ? "page" : undefined}>Filter</a>
         <a href="#archives" aria-current={title === 'Archives' ? "page" : undefined}>Archives</a>
         <a href="#about" aria-current={title === 'About the Journal' ? 'page' : undefined}>About</a>
-        <a href="#filter?focus=search" onClick={() => document.getElementById('search')?.focus()}>Search</a>
+        <a href="#search" aria-current={title === 'Search' ? 'page' : undefined}>Search</a>
         {['Register', 'Login'].map(label => <button key={label} onClick={() => open(label)}>{label}</button>)}
       </nav>
     </div>
@@ -113,7 +114,8 @@ function App() {
   const filtering = page === 'filter'
   const archiving = page === 'archives'
   const about = page === 'about' || page.startsWith('about/')
-  const title = about ? 'About the Journal' : archiving ? 'Archives' : filtering ? 'Filter' : 'Home'
+  const searching = page === 'search'
+  const title = searching ? 'Search' : about ? 'About the Journal' : archiving ? 'Archives' : filtering ? 'Filter' : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
     const navigate = () => setHash(window.location.hash)
@@ -144,7 +146,7 @@ function App() {
     <div className="wrap">
       <div className="py-4 leading-6"><a href="#home">Home</a> / {title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
-        {about ? <About /> : archiving ? <Archives /> : filtering ? <Filter params={params} /> : <Home open={open} />}
+        {searching ? <Search key={hash} params={params} /> : about ? <About /> : archiving ? <Archives /> : filtering ? <Filter params={params} /> : <Home open={open} />}
         <Sidebar open={open} />
       </div>
     </div>
@@ -155,7 +157,7 @@ function App() {
     </footer>
     <dialog ref={modal} aria-labelledby="dialog-title" className="m-auto p-7 rounded-xl max-w-[90vw] backdrop:bg-black/40">
       <h2 className="heading" id="dialog-title">{selection}</h2>
-      <p className="my-5">This preview includes Home, Filter, Archives and About only.</p>
+      <p className="my-5">This preview includes Home, Filter, Archives, About and Search only.</p>
       <button className="action dark px-6 py-3" onClick={() => modal.current.close()}>Close</button>
     </dialog>
   </div>

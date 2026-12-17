@@ -30,12 +30,16 @@ export const editions = Array.from(new Map(articles.map(article => {
   return [id, { id, year, issue, label: `Vol. ${volume} No. ${issue} (${year})` }]
 })).values()).sort((a, b) => b.year - a.year || b.issue - a.issue)
 
-export function filterArticles({ q = '', category = '', year = '', sort = '', edition = '' }) {
+export function filterArticles({ q = '', category = '', year = '', sort = '', edition = '',
+  author = '', from = '', to = '' }) {
+  const writer = author.trim().toLowerCase()
   const terms = q.trim().toLowerCase().split(/\s+/)
   return articles.filter(a => {
     const text = [a.title, a.author, a.category, a.keywords].join(' ').toLowerCase()
     return (!edition || editionId(a) === edition)
       && (!category || category === a.category) && (!year || year === a.year)
+      && (!writer || a.author.toLowerCase().includes(writer))
+      && (!from || a.date >= from) && (!to || a.date <= to)
       && terms.every(term => text.includes(term))
   }).sort((a, b) => sort === 'title' ? a.title.localeCompare(b.title)
     : sort === 'oldest' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date))

@@ -1,24 +1,8 @@
+import Article from './Article'
 import React, { useEffect, useState } from 'react'
 import { articles, editions, subjects, filterArticles } from './articles'
 
 const years = [...new Set(articles.map(a => a.year))].sort().reverse()
-
-function Article({ article }) {
-  const [expanded, setExpanded] = useState(false)
-  const { title, author, category, date, volume, issue, year, abstract } = article
-  const published = new Date(date).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })
-  return <article className="panel grid gap-4 p-6 border border-[#ddd]">
-    <h3 className="display text-2xl leading-8">{title}</h3>
-    <p className="text-base leading-6">{author}</p>
-    <p className="muted leading-6">{category} · Vol. {volume} No. {issue} ({year}) · Published {published}</p>
-    <div className="flex gap-4 items-center">
-      <a className="action dark p-4 leading-6" href={import.meta.env.BASE_URL + 'samples/' + date + '.pdf'} download>PDF</a>
-      <button className="action border border-[#ddd] p-4 leading-6" aria-expanded={expanded}
-        onClick={() => setExpanded(!expanded)}>{expanded ? 'Hide abstract' : 'Abstract'}</button>
-    </div>
-    {expanded && <p className="muted leading-6">{abstract}</p>}
-  </article>
-}
 
 export default function Filter({ params }) {
   const { q = '', category = '', year = '', sort = '', edition = '' } = params
