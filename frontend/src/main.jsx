@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import Register from './Register'
 import Search from './Search'
 import About, { topics } from './About'
 import Archives from './Archives'
@@ -25,7 +26,8 @@ function Header({ open, title }) {
         <a href="#archives" aria-current={title === 'Archives' ? "page" : undefined}>Archives</a>
         <a href="#about" aria-current={title === 'About the Journal' ? 'page' : undefined}>About</a>
         <a href="#search" aria-current={title === 'Search' ? 'page' : undefined}>Search</a>
-        {['Register', 'Login'].map(label => <button key={label} onClick={() => open(label)}>{label}</button>)}
+        <a href="#register" aria-current={title === 'Register' ? 'page' : undefined}>Register</a>
+        <button onClick={() => open('Login')}>Login</button>
       </nav>
     </div>
   </header>
@@ -101,7 +103,7 @@ function Home({ open }) {
       <div><h2 className="display text-[28px] leading-8 mb-1.5">Want to submit a manuscript?</h2>
         <p className="text-base leading-[19px]">Register or log in to submit and track your work.</p></div>
       <div className="flex gap-3 items-center">
-        <button className="action bg-white text-[#222] rounded-lg px-6 py-4" onClick={() => open('Register')}>Register</button>
+        <a className="action bg-white text-[#222] rounded-lg px-6 py-4" href="#register">Register</a>
         <button className="action rounded-lg border px-6 py-4" onClick={() => open('Login')}>Login</button>
       </div>
     </section>
@@ -111,11 +113,9 @@ function Home({ open }) {
 function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
-  const filtering = page === 'filter'
-  const archiving = page === 'archives'
-  const about = page === 'about' || page.startsWith('about/')
-  const searching = page === 'search'
-  const title = searching ? 'Search' : about ? 'About the Journal' : archiving ? 'Archives' : filtering ? 'Filter' : 'Home'
+  const route = page.startsWith('about/') ? 'about' : page
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register' }
+  const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
     const navigate = () => setHash(window.location.hash)
@@ -146,7 +146,12 @@ function App() {
     <div className="wrap">
       <div className="py-4 leading-6"><a href="#home">Home</a> / {title}</div>
       <div className="layout grid gap-8 pt-6 pb-12">
-        {searching ? <Search key={hash} params={params} /> : about ? <About /> : archiving ? <Archives /> : filtering ? <Filter params={params} /> : <Home open={open} />}
+        {route === 'register' ? <Register open={open} />
+          : route === 'search' ? <Search key={hash} params={params} />
+          : route === 'about' ? <About />
+          : route === 'archives' ? <Archives />
+          : route === 'filter' ? <Filter params={params} />
+          : <Home open={open} />}
         <Sidebar open={open} />
       </div>
     </div>
@@ -157,7 +162,7 @@ function App() {
     </footer>
     <dialog ref={modal} aria-labelledby="dialog-title" className="m-auto p-7 rounded-xl max-w-[90vw] backdrop:bg-black/40">
       <h2 className="heading" id="dialog-title">{selection}</h2>
-      <p className="my-5">This preview includes Home, Filter, Archives, About and Search only.</p>
+      <p className="my-5">This page is not available in the preview yet.</p>
       <button className="action dark px-6 py-3" onClick={() => modal.current.close()}>Close</button>
     </dialog>
   </div>
