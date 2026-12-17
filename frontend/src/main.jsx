@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import Login, { readDemoSession, saveDemoSession } from './Login'
 import Contact from './Contact'
 import PrivacyStatement from './PrivacyStatement'
+import ReviewerBoard from './ReviewerBoard'
 import EditorialBoard from './EditorialBoard'
 import EditorialMasthead from './EditorialMasthead'
 import Submissions from './Submissions'
@@ -18,6 +19,7 @@ const sidebarRoutes = {
   'Online Submission': 'submissions',
   'Editorial Masthead': 'editorial-masthead',
   'Editorial Board': 'editorial-board',
+  'Reviewer Board': 'reviewer-board',
   'Contact Us': 'contact',
 }
 
@@ -151,7 +153,7 @@ function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [page, search] = hash.slice(1).split('?')
   const route = page.startsWith('about/') ? 'about' : page
-  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact' }
+  const titles = { about: 'About the Journal', archives: 'Archives', filter: 'Filter', search: 'Search', register: 'Register', login: 'Login', submissions: 'Submissions', 'editorial-masthead': 'Editorial Masthead', 'editorial-board': 'Editorial Board', 'reviewer-board': 'Reviewer Board', 'privacy-statement': 'Privacy Statement', contact: 'Contact' }
   const title = Object.hasOwn(titles, route) ? titles[route] : 'Home'
   const params = Object.fromEntries(new URLSearchParams(search))
   useEffect(() => {
@@ -190,6 +192,7 @@ function App() {
           onLogout={logout} storageError={storageError} />
           : route === 'contact' ? <Contact />
           : route === 'privacy-statement' ? <PrivacyStatement />
+          : route === 'reviewer-board' ? <ReviewerBoard />
           : route === 'editorial-board' ? <EditorialBoard />
           : route === 'editorial-masthead' ? <EditorialMasthead />
           : route === 'submissions' ? <Submissions signedIn={signedIn} />

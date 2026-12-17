@@ -4,7 +4,7 @@ Agrima adalah proyek website publikasi jurnal ilmiah. Tahap pertama pengembangan
 
 Frontend menggunakan React.js untuk menyusun komponen antarmuka, Tailwind CSS untuk mengatur tampilan, dan Vite untuk menjalankan server pengembangan serta membuat build produksi.
 
-Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, Privacy Statement, Contact, dan Editorial Board tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
+Halaman Home, Filter, Archives, About the Journal, Search, Register, Login, Submissions, Editorial Masthead, Privacy Statement, Contact, Editorial Board, dan Reviewer Board tersedia sebagai prototipe low fidelity. Menu About membuka profil jurnal. Tautan Read more di Home mengarah ke bagian terkait di halaman About. Isi profil dan kebijakan jurnal masih berupa contoh.
 
 Pilih kartu Subject Areas di Home atau buka menu Filter untuk mencari artikel berdasarkan judul, penulis, atau kata kunci. Hasil dapat disaring menurut kategori dan tahun serta diurutkan berdasarkan tanggal atau judul. Pilih Browse archives di Home atau Archives di menu utama untuk melihat edisi jurnal. Klik kartu edisi untuk membuka artikel edisi tersebut di Filter. Pilih Remove issue untuk melepas batasan edisi atau Reset filters untuk menampilkan semua artikel. Enam artikel dan PDF di `frontend/public/samples/` adalah contoh fiktif. Teks dalam tanda kurung siku dan angka kunjungan merupakan contoh. Halaman lain dan backend belum tersedia.
 
@@ -16,7 +16,7 @@ Untuk mencoba Login, gunakan username `demo` dan password `agrima123`. Akun ini 
 
 Buka Submissions melalui Submit a manuscript di Home atau melalui Start writing your paper now! dan Online Submission di sidebar. Pilih Login di bawah formulir dan gunakan akun demo untuk kembali ke Submissions dalam keadaan masuk. Unggah dan pengiriman naskah belum tersedia.
 
-Di bagian Editorial Team pada sidebar, pilih Editorial Masthead untuk melihat susunan jabatan atau Editorial Board untuk melihat enam profil anggota. Nama dan afiliasi tim editorial adalah contoh fiktif.
+Di bagian Editorial Team pada sidebar, pilih Editorial Masthead untuk melihat susunan jabatan atau Editorial Board untuk melihat enam profil anggota. Pilih Reviewer Board untuk melihat nama, afiliasi, dan negara tiga reviewer. Pada layar kecil, geser tabel ke samping untuk melihat kolom lainnya. Nama dan afiliasi anggota serta reviewer merupakan contoh fiktif.
 
 Pada formulir Register atau Submissions, pilih Privacy Statement di bagian Privacy Options. Tautan membuka tab baru tanpa mengubah persetujuan atau isian formulir. Pernyataan ini hanya menjelaskan perilaku versi demo.
 
